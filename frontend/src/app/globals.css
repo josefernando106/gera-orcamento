@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* Tokens do design (Figma · Cota · variáveis). Fonte única de cores. */
+:root {
+  --texto-primario: #16202a;
+  --texto-secundario: #5b6773;
+  --texto-terciario: #8a94a0;
+  --texto-inverso: #ffffff;
+  --cor-primaria: #0f4c5c;
+  --cor-primaria-suave: #e6eff1;
+  --cor-destaque: #2e9e6b;
+  --cor-destaque-suave: #e6f5ee;
+  --superficie-fundo: #f7f8fa;
+  --superficie-cartao: #ffffff;
+  --superficie-sutil: #f1f3f6;
+  --borda-padrao: #e3e7ec;
+  --borda-forte: #cbd2da;
+  --status-rascunho: #5b6773;
+  --status-rascunho-bg: #eef0f3;
+  --status-enviado: #1f5fd1;
+  --status-enviado-bg: #e7effd;
+  --status-aprovado: #1f8a5b;
+  --status-aprovado-bg: #e3f4eb;
+  --status-cancelado: #c93c3c;
+  --status-cancelado-bg: #fbe9e9;
+  --status-alerta: #b26a00;
+  --status-alerta-bg: #fff4e0;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-texto: var(--texto-primario);
+  --color-texto-2: var(--texto-secundario);
+  --color-texto-3: var(--texto-terciario);
+  --color-inverso: var(--texto-inverso);
+  --color-primaria: var(--cor-primaria);
+  --color-primaria-suave: var(--cor-primaria-suave);
+  --color-destaque: var(--cor-destaque);
+  --color-destaque-suave: var(--cor-destaque-suave);
+  --color-fundo: var(--superficie-fundo);
+  --color-cartao: var(--superficie-cartao);
+  --color-sutil: var(--superficie-sutil);
+  --color-borda: var(--borda-padrao);
+  --color-borda-forte: var(--borda-forte);
+  --color-rascunho: var(--status-rascunho);
+  --color-rascunho-bg: var(--status-rascunho-bg);
+  --color-enviado: var(--status-enviado);
+  --color-enviado-bg: var(--status-enviado-bg);
+  --color-aprovado: var(--status-aprovado);
+  --color-aprovado-bg: var(--status-aprovado-bg);
+  --color-cancelado: var(--status-cancelado);
+  --color-cancelado-bg: var(--status-cancelado-bg);
+  --color-alerta: var(--status-alerta);
+  --color-alerta-bg: var(--status-alerta-bg);
+}
+
+html,
+body {
+  background: var(--superficie-fundo);
+  color: var(--texto-primario);
+}
+
+/* Ícones do Figma usados como máscara: herdam a cor do texto (ativo/inativo). */
+.icone-mask {
+  display: inline-block;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  flex-shrink: 0;
+}
+
+/* Remove setas de input numérico */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}

@@ -1,0 +1,30 @@
+# Segredos e saídas locais
+.local/
+.env
+.env.*
+!.env.example
+*.log
+
+# Node / Next
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Supabase
+supabase/.branches
+supabase/.temp
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
