@@ -1,6 +1,8 @@
 import { supabase } from "@/lib/supabase/client";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8010";
+// Em produção (Vercel) a API é servida na mesma origem, sob /api (ver vercel.json).
+// Em desenvolvimento local sem `vercel dev`, defina NEXT_PUBLIC_API_URL no .env.local.
+const BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export class ApiError extends Error {
   constructor(
