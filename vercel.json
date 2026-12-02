@@ -4,15 +4,7 @@
     "backend": {
       "root": "backend",
       "framework": "fastapi",
-      "entrypoint": "main.py",
-      "routes": [
-        {
-          "src": "/api/(.*)",
-          "transforms": [
-            { "type": "request.path", "op": "set", "args": "/$1" }
-          ]
-        }
-      ]
+      "entrypoint": "main.py"
     },
     "frontend": {
       "root": "frontend",
