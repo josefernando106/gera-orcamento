@@ -19,7 +19,7 @@ export function Th({ className, children, align = "left" }: { className?: string
   return (
     <th
       className={cn(
-        "whitespace-nowrap bg-[#f2f4f7] px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.04em] text-[#475467]",
+        "whitespace-nowrap bg-sutil px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.04em] text-texto-2",
         align === "right" ? "text-right" : align === "center" ? "text-center" : "text-left",
         className,
       )}
@@ -43,7 +43,7 @@ export function Td({ className, children, align = "left" }: { className?: string
   );
 }
 
-export const trClass = "even:bg-[#fafbfc]";
+export const trClass = "even:bg-fundo";
 
 export function EmptyState({ title, text, action }: { title: string; text?: string; action?: ReactNode }) {
   return (

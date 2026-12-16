@@ -10,6 +10,8 @@ const NAV = [
   { href: "/orcamentos", label: "Orçamentos", icon: "orcamentos" },
   { href: "/produtos", label: "Produtos", icon: "produtos" },
   { href: "/clientes", label: "Clientes", icon: "clientes" },
+  { href: "/whatsapp", label: "WhatsApp", icon: "whatsapp" },
+  { href: "/contatos", label: "Contatos", icon: "clientes" },
   { href: "/industrias", label: "Indústrias", icon: "industrias" },
   { href: "/perfil", label: "Perfil", icon: "perfil" },
 ];

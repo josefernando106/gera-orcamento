@@ -3,7 +3,18 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { api, qs } from "@/lib/api";
-import type { Client, Dashboard, Industry, ProductPage, Profile, Quote, QuoteSummary } from "@/lib/types";
+import type {
+  Client,
+  Dashboard,
+  Industry,
+  ProductPage,
+  Profile,
+  Quote,
+  QuoteSummary,
+  WhatsappChat,
+  WhatsappConnection,
+  WhatsappMessage,
+} from "@/lib/types";
 
 export const keys = {
   profile: ["me"] as const,
@@ -60,6 +71,56 @@ export function useQuote(id: string | null) {
     enabled: Boolean(id),
     retry: false,
     queryFn: () => api.get<Quote>(`/quotes/${id}`),
+  });
+}
+
+export const whatsappStatusKey = ["whatsapp", "status"] as const;
+
+export function useWhatsappStatus() {
+  return useQuery({
+    queryKey: whatsappStatusKey,
+    queryFn: () => api.get<WhatsappConnection>("/whatsapp/status"),
+    // Rápido enquanto o QR code está na tela; depois só confere se continua conectado.
+    refetchInterval: (query) => {
+      const status = query.state.data?.status;
+      return status === "connecting" ? 3_000 : status === "connected" ? 30_000 : false;
+    },
+  });
+}
+
+/** Conversas: atualiza sozinha a cada 15 s (a Orkesio não empurra eventos para o navegador). */
+export function useChats(search: string, unread: boolean, enabled: boolean) {
+  return useQuery({
+    queryKey: ["whatsapp", "chats", search, unread],
+    enabled,
+    queryFn: () => api.get<WhatsappChat[]>(`/whatsapp/chats${qs({ search, unread: unread ? "true" : "" })}`),
+    placeholderData: keepPreviousData,
+    refetchInterval: 15_000,
+  });
+}
+
+export function useChatMessages(chatId: string | null) {
+  return useQuery({
+    queryKey: ["whatsapp", "messages", chatId],
+    enabled: Boolean(chatId),
+    queryFn: () => api.get<WhatsappMessage[]>(`/whatsapp/chats/${encodeURIComponent(chatId!)}/messages`),
+    refetchInterval: 5_000,
+  });
+}
+
+export function useClient(id: string | null) {
+  return useQuery({
+    queryKey: ["client", id],
+    enabled: Boolean(id),
+    queryFn: () => api.get<Client>(`/clients/${id}`),
+  });
+}
+
+export function useClientQuotes(clientId: string | null) {
+  return useQuery({
+    queryKey: ["quotes", "client", clientId],
+    enabled: Boolean(clientId),
+    queryFn: () => api.get<QuoteSummary[]>(`/quotes${qs({ client_id: clientId, limit: 5 })}`),
   });
 }
 

@@ -36,7 +36,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, width 
         if (e.target === ref.current) onClose();
       }}
       className={clsx(
-        "m-auto max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] overflow-hidden rounded-2xl bg-cartao p-0 text-texto shadow-[0_24px_60px_rgba(22,32,42,0.25)] backdrop:bg-[#16202a]/50",
+        "m-auto max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] overflow-hidden rounded-2xl bg-cartao p-0 text-texto shadow-[0_24px_60px_rgba(35,31,51,0.25)] backdrop:bg-[#231f33]/50",
         width,
       )}
     >
@@ -95,7 +95,7 @@ export function ConfirmDelete({ open, title, message, confirmLabel, loading, onC
         e.preventDefault();
         onClose();
       }}
-      className="m-auto w-[calc(100vw-32px)] max-w-[440px] rounded-2xl bg-cartao p-6 text-texto shadow-[0_24px_60px_rgba(22,32,42,0.25)] backdrop:bg-[#16202a]/50"
+      className="m-auto w-[calc(100vw-32px)] max-w-[440px] rounded-2xl bg-cartao p-6 text-texto shadow-[0_24px_60px_rgba(35,31,51,0.25)] backdrop:bg-[#231f33]/50"
     >
       {open && (
         <>

@@ -9,7 +9,7 @@ from ..auth import User
 from ..calc import ItemCalc, calcular_totais, emb_label, quantidade_valida
 from ..db import Db, user_tx
 from ..pdf import render_quote_pdf
-from ..schemas import Dashboard, Quote, QuoteIn, QuoteStatusIn, QuoteSummary
+from ..schemas import Dashboard, LastOrder, Quote, QuoteIn, QuoteStatusIn, QuoteSummary
 from ..storage import download_image
 
 router = APIRouter(tags=["orçamentos"])
@@ -64,6 +64,7 @@ def list_quotes(
     user: User,
     q: str | None = None,
     industry_id: UUID | None = None,
+    client_id: UUID | None = None,
     status: str | None = None,
     limit: int = Query(200, ge=1, le=1000),
 ):
@@ -76,6 +77,9 @@ def list_quotes(
     if industry_id:
         conds.append("q.industry_id = %(ind)s")
         params["ind"] = industry_id
+    if client_id:
+        conds.append("q.client_id = %(cli)s")
+        params["cli"] = client_id
     if status:
         conds.append("q.status = %(st)s")
         params["st"] = status
@@ -91,6 +95,24 @@ def get_quote(quote_id: UUID, user: User):
     if quote is None:
         raise HTTPException(404, "Orçamento não encontrado.")
     return quote
+
+
+@router.get("/quotes/{quote_id}/repeat", response_model=LastOrder)
+def repeat_quote(quote_id: UUID, user: User):
+    """Itens de um orçamento antigo com os produtos/preços ATUAIS do catálogo (para repetir a compra)."""
+    with user_tx(user) as db:
+        q = db.one("select id, numero, emissao, industry_id from public.quotes where id = %s", [quote_id])
+        if q is None or q["industry_id"] is None:
+            raise HTTPException(404, "Orçamento não encontrado.")
+        items = db.all(
+            """
+            select p.*, qi.quantidade from public.quote_items qi
+            join public.products p on p.id = qi.product_id and p.industry_id = %s
+            where qi.quote_id = %s order by qi.posicao
+            """,
+            [q["industry_id"], quote_id],
+        )
+    return {"quote_id": q["id"], "numero": q["numero"], "emissao": q["emissao"], "items": [_item_out(i) for i in items]}
 
 
 @router.put("/quotes/{quote_id}", response_model=Quote)

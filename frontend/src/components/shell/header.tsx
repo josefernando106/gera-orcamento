@@ -100,7 +100,7 @@ export function Header({ title }: { title: ReactNode }) {
       </header>
       {drawer && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true">
-          <div className="absolute inset-0 bg-[#16202a]/50" onClick={() => setDrawer(false)} />
+          <div className="absolute inset-0 bg-[#231f33]/50" onClick={() => setDrawer(false)} />
           <div className="absolute inset-y-0 left-0 flex w-64 flex-col gap-6 bg-cartao px-3 py-5 shadow-xl">
             <div className="flex items-center justify-between">
               <Logo />

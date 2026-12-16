@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
-from .routers import clients, industries, products, profile, quotes
+from .routers import clients, industries, products, profile, quotes, whatsapp
 
 logging.basicConfig(level=logging.INFO)
 
@@ -24,6 +24,7 @@ app.include_router(industries.router)
 app.include_router(clients.router)
 app.include_router(products.router)
 app.include_router(quotes.router)
+app.include_router(whatsapp.router)
 
 
 @app.get("/health", tags=["infra"])

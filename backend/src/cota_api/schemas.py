@@ -106,9 +106,27 @@ class Industry(BaseModel):
 # ---------------------------------------------------------------------------
 # Clientes
 # ---------------------------------------------------------------------------
+class PhoneIn(_Base):
+    rotulo: Annotated[str, StringConstraints(strip_whitespace=True, max_length=40)] | None = None
+    numero: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=30)] | None = None
+    whatsapp: bool = True
+    principal: bool = False
+
+
+class Phone(BaseModel):
+    id: UUID
+    rotulo: str | None
+    numero: str
+    whatsapp: bool
+    principal: bool
+
+
 class ClientIn(_Base):
     nome: TextoObrigatorio
+    # Legado: se `telefones` não vier, este vira o único telefone (principal).
     telefone: Texto | None = None
+    # Lista completa de telefones. Quando enviada, substitui os atuais.
+    telefones: list[PhoneIn] | None = Field(default=None, max_length=20)
     contato: Texto | None = None
     cnpj: Texto | None = None
     inscricao_estadual: Texto | None = None
@@ -137,6 +155,7 @@ class Client(BaseModel):
     origem: Literal["manual", "whatsapp"]
     foto_path: str | None
     completo: bool
+    telefones: list[Phone] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------

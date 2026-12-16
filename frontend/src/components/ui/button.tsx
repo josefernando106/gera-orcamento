@@ -7,10 +7,10 @@ type Variant = "primary" | "secondary" | "danger" | "ghost";
 type Size = "md" | "lg" | "sm";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-primaria text-inverso hover:bg-[#0c3f4d] disabled:bg-primaria/50",
+  primary: "bg-primaria text-inverso hover:bg-[#54448f] disabled:bg-primaria/50",
   secondary:
     "bg-cartao text-primaria border border-borda-forte hover:bg-sutil disabled:text-texto-3",
-  danger: "bg-cancelado-bg text-cancelado hover:bg-[#f6dada] disabled:opacity-50",
+  danger: "bg-cancelado-bg text-cancelado hover:bg-[#f6dce1] disabled:opacity-50",
   ghost: "text-primaria hover:bg-primaria-suave disabled:text-texto-3",
 };
 

@@ -83,7 +83,12 @@ export default function ClientesPage() {
                       </Td>
                       <Td>{c.cnpj ?? "—"}</Td>
                       <Td>{c.cidade ? `${c.cidade}${c.uf ? `/${c.uf}` : ""}` : "—"}</Td>
-                      <Td>{c.telefone ?? "—"}</Td>
+                      <Td>
+                        {c.telefone ?? "—"}
+                        {c.telefones.length > 1 && (
+                          <span className="ml-1.5 text-xs text-texto-3">+{c.telefones.length - 1}</span>
+                        )}
+                      </Td>
                       <Td className="text-texto-2">{c.origem === "whatsapp" ? "WhatsApp" : "Manual"}</Td>
                       <Td>
                         <SituacaoBadge completo={c.completo} />

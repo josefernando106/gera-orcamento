@@ -68,7 +68,7 @@ export function StepItems({ state, onAdd, onQty, onRemove, onUndoLastOrder, onCo
           onChange={(e) => setBusca(e.target.value)}
           aria-label="Buscar produto"
         />
-        <div className="mt-3 flex items-center justify-between rounded-t-lg bg-[#f2f4f7] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#475467]">
+        <div className="mt-3 flex items-center justify-between rounded-t-lg bg-sutil px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-texto-2">
           <span>Produto</span>
           <span className="mr-[140px] hidden sm:inline">Preço</span>
         </div>
@@ -136,7 +136,7 @@ export function StepItems({ state, onAdd, onQty, onRemove, onUndoLastOrder, onCo
         </div>
 
         {state.lastOrder && (
-          <div className="mb-3 flex items-center gap-2.5 rounded-[10px] bg-destaque-suave px-3 py-2.5 text-xs text-[#17613f]">
+          <div className="mb-3 flex items-center gap-2.5 rounded-[10px] bg-destaque-suave px-3 py-2.5 text-xs text-[#1d6342]">
             <Copy className="size-4 shrink-0" aria-hidden />
             <p className="flex-1">
               Último pedido ({dataBR(state.lastOrder.emissao).slice(0, 5)}) carregado: {state.lastOrder.count} itens. Ajuste o

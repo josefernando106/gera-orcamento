@@ -39,9 +39,22 @@ export interface Industry extends IndustryInput {
   produtos: number;
 }
 
+export interface PhoneInput {
+  rotulo: string | null;
+  numero: string;
+  whatsapp: boolean;
+  principal: boolean;
+}
+
+export interface Phone extends PhoneInput {
+  id: string;
+}
+
 export interface ClientInput {
   nome: string;
+  /** Espelho do telefone principal (o servidor preenche a partir de `telefones`). */
   telefone: string | null;
+  telefones: PhoneInput[];
   contato: string | null;
   cnpj: string | null;
   inscricao_estadual: string | null;
@@ -58,6 +71,46 @@ export interface Client extends ClientInput {
   id: string;
   origem: "manual" | "whatsapp";
   completo: boolean;
+  telefones: Phone[];
+}
+
+export interface WhatsappContactList {
+  total: number;
+  contatos: WhatsappContact[];
+}
+
+export interface WhatsappContact {
+  numero: string;
+  nome: string | null;
+  observacao: string | null;
+  clientes: { id: string; nome: string }[];
+}
+
+export interface WhatsappConnection {
+  configured: boolean;
+  status: "disconnected" | "connecting" | "connected";
+  qr_code: string | null;
+  numero: string | null;
+}
+
+export interface WhatsappChat {
+  id: string;
+  nome: string;
+  telefone: string | null;
+  nao_lidas: number;
+  ultima_mensagem: string | null;
+  ultima_em: string | null;
+  ultima_direcao: "in" | "out" | null;
+  client: { id: string; nome: string } | null;
+}
+
+export interface WhatsappMessage {
+  id: string;
+  direcao: "in" | "out";
+  texto: string;
+  tipo: string;
+  em: string | null;
+  status: string | null;
 }
 
 export interface ProductInput {
