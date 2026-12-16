@@ -59,9 +59,15 @@ cd frontend && npx tsc --noEmit && npm run lint && npm run build
 
 ## Indo para homologação/produção
 
-- Aplique as migrations de `supabase/migrations/` primeiro no projeto de **homologação**
-  (`npx supabase link --project-ref <ref-homolog>` e depois `npx supabase db push`). Rode os
-  advisors de segurança e só então leve à produção.
+- Fluxo de branches: desenvolva na `homologacao` e abra um pull request para a `main`, que é a
+  branch de produção na Vercel.
+- O GitHub Actions ([migrations.yml](.github/workflows/migrations.yml)) valida as migrations no
+  pull request (banco descartável) e aplica as pendentes no Supabase após o merge na `main`.
+  Precisa dos secrets `SUPABASE_ACCESS_TOKEN` e `SUPABASE_DB_PASSWORD` no repositório.
+- Há **um só banco**: o preview da `homologacao` usa os mesmos dados da produção. Teste
+  migrations no Supabase local antes, e não as aplique pelo painel (o histórico diverge).
+- O deploy da Vercel roda em paralelo com o CI. Em mudanças que quebram compatibilidade, suba
+  primeiro a migration compatível com o código antigo.
 - Não rode o `seed.sql` fora do ambiente local.
 - Em produção, configure `site_url` e `additional_redirect_urls` do Auth e o `CORS_ORIGINS` da API
   com o domínio real.
