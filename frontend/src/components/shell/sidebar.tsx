@@ -6,14 +6,29 @@ import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 
 const NAV = [
-  { href: "/", label: "Início", icon: "inicio" },
-  { href: "/orcamentos", label: "Orçamentos", icon: "orcamentos" },
-  { href: "/produtos", label: "Produtos", icon: "produtos" },
-  { href: "/clientes", label: "Clientes", icon: "clientes" },
-  { href: "/whatsapp", label: "WhatsApp", icon: "whatsapp" },
-  { href: "/contatos", label: "Contatos", icon: "clientes" },
-  { href: "/industrias", label: "Indústrias", icon: "industrias" },
-  { href: "/perfil", label: "Perfil", icon: "perfil" },
+  { items: [{ href: "/", label: "Início", icon: "inicio" }] },
+  {
+    title: "Indústria",
+    items: [
+      { href: "/industrias", label: "Indústrias", icon: "industrias" },
+      { href: "/produtos", label: "Produtos", icon: "produtos" },
+    ],
+  },
+  {
+    title: "Cliente",
+    items: [
+      { href: "/orcamentos", label: "Orçamentos", icon: "orcamentos" },
+      { href: "/clientes", label: "Clientes", icon: "clientes" },
+    ],
+  },
+  {
+    title: "Contato",
+    items: [
+      { href: "/whatsapp", label: "WhatsApp", icon: "whatsapp" },
+      { href: "/contatos", label: "Contatos", icon: "contatos" },
+    ],
+  },
+  { items: [{ href: "/perfil", label: "Perfil", icon: "perfil" }] },
 ];
 
 export function Logo() {
@@ -42,31 +57,38 @@ function NavWithPath({ onNavigate }: { onNavigate?: () => void }) {
 
 function NavList({ path, onNavigate }: { path: string | null; onNavigate?: () => void }) {
   return (
-    <nav className="flex w-full flex-col gap-1" aria-label="Menu principal">
-      {NAV.map((item) => {
-        const active = path !== null && (item.href === "/" ? path === "/" : path.startsWith(item.href));
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={onNavigate}
-            aria-current={active ? "page" : undefined}
-            className={clsx(
-              "flex h-11 items-center gap-3 rounded-[10px] px-3 text-[15px] transition-colors",
-              active
-                ? "bg-primaria-suave font-semibold text-primaria"
-                : "font-medium text-texto-2 hover:bg-sutil",
-            )}
-          >
-            <span
-              className="icone-mask size-5"
-              style={{ maskImage: `url(/icons/${item.icon}.svg)` }}
-              aria-hidden
-            />
-            {item.label}
-          </Link>
-        );
-      })}
+    <nav className="flex min-h-0 w-full flex-col gap-4 overflow-y-auto" aria-label="Menu principal">
+      {NAV.map((group) => (
+        <div key={group.items[0].href} className="flex flex-col gap-1">
+          {group.title && (
+            <p className="px-3 pb-1 text-[11px] font-normal uppercase tracking-wider text-texto-2">{group.title}</p>
+          )}
+          {group.items.map((item) => {
+            const active = path !== null && (item.href === "/" ? path === "/" : path.startsWith(item.href));
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={onNavigate}
+                aria-current={active ? "page" : undefined}
+                className={clsx(
+                  "flex h-11 items-center gap-3 rounded-[10px] px-3 text-[15px] transition-colors",
+                  active
+                    ? "bg-primaria-suave font-semibold text-primaria"
+                    : "font-medium text-texto-2 hover:bg-sutil",
+                )}
+              >
+                <span
+                  className="icone-mask size-5"
+                  style={{ maskImage: `url(/icons/${item.icon}.svg)` }}
+                  aria-hidden
+                />
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+      ))}
     </nav>
   );
 }
